@@ -8,7 +8,7 @@ To estimate 'missing women,' we need a baseline. While there are some plausible 
 
 ### Note About Data and Measurement
 
-Of all the people out on the street over the course of a typical day in Delhi, what proportion are women? To answer that, I devised what I thought was a pretty reasonable sampling plan, and a pretty clever data collection strategy [see here](original_data_collection_plan.md). Essentially, we would send people at random street locations at random times and ask them to take photos at head height, and then crowd-source counting the total number of people in the picture and the total number of women in the picture.
+Of all the people out on the street over the course of a typical day in Delhi, what proportion are women? To answer that, I devised what I thought was a pretty reasonable sampling plan, and a pretty clever data collection strategy [see here](original_data_collection_plan.md). Essentially, we would send people at random street locations at random times and ask them to take photos at head height, and then crowd-source counting the total number of people in the picture and the total number of men in the picture.
 
 The data we finally collected in this round bears little resemblance to the original data collection plan. As to why the data collection went off rails, we have nothing to share publicly for now. The [map](https://cdn.rawgit.com/soodoku/women-count/4073e53f/res/osm_overlay_circle.html) of the places from which we collect data though lays bare the problems. 
  
@@ -27,7 +27,9 @@ The data we finally collected in this round bears little resemblance to the orig
 
 ### Results
 
-The data were collected between 2016-11-12 and 2017-01-11. And between roughly 10 am and 7 pm. In all we collected nearly 1,958 photos from 196 locations.  On average about 81.5% of the people on the street were men. The average proportion of men across various locations was 86.7% which suggests that somewhat busier places have somewhat more women.
+We collected 1,958 photos from 196 location IDs between November 12, 2016 and January 11, 2017, from roughly 10 am to 7 pm. After excluding 19 invalid ratings, we estimate that **81.0% of the sightings** were of men. The same person could appear in several photos.
+
+The share counted as men averaged 85.3% across photos with people and 84.5% across location IDs with people. Locations with more people per photo tended to have a lower share of men (correlation −0.225). These figures describe the photos we collected. They cannot tell us who was on Delhi's streets on a typical day or why the shares differed.
 
 ### Author
 
