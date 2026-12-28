@@ -1,91 +1,31 @@
-## Proportion of Women on the Streets
+## Proportion of Men on the Streets
 
-Load library
+Run [the analysis](analysis.R) from the repository root with R and dplyr.
 
-```r
-library(dplyr)
+```sh
+Rscript --vanilla scripts/analysis.R
 ```
 
-Load data
+The 1,958 photos span November 12, 2016 to January 11, 2017, from
+10:09:03 to 19:00:04. Each received three ratings. The [task](../data/mturk_hit.png)
+asked for integer counts of people on the street, excluding people in vehicles,
+and of men among them. Of 5,874 ratings, two had nonnumeric answers, one
+had a fractional count and 16 reported more men than people. We omit both
+answers in each of these 19 ratings and average the remaining counts for
+each photo. All photos retain at least two ratings.
 
-```r
-setwd(githubdir)
-setwd("women-count/")
-mturk <- read.csv("data/batch_2808915_batch_results.csv")
-```
+| What gets equal weight? | Calculation | Share counted as men |
+| --- | --- | ---: |
+| Sightings | Sum the average counts of men across photos and divide by the sum of the average counts of people | 80.97% |
+| Photos | Average the shares in 1,737 photos with people | 85.33% |
+| Location IDs | Sum the photo counts within each ID, then average the shares for 195 IDs with people | 84.50% |
 
-Range of date and time
+The 221 photos with zero estimated people contribute zero to the pooled
+counts. They also enter the average number of people per photo at each
+location. We omit them from the mean of photo shares because their shares
+are undefined. The same applies to one of the 196 location IDs in the
+mean of location shares. Four pairs of IDs share recorded coordinates.
 
-```{r, eval=TRUE, date}
-range(mturk$Input.exif_date)
-```
-
-```
-## [1] "2016-11-12" "2017-01-11"
-```
-
-```{r, eval=TRUE, time}
-range(mturk$Input.exif_time)
-```
-
-```
-## [1] "10:09:03" "19:00:04"
-```
-
-Total number of unique locations
-
-```
-length(unique(mturk$Input.id))
-```
-
-```
-## [1] 196
-```
-
-Total number of photos
-
-```
-length(unique(mturk$Input.file_id))
-```
-
-```
-## [1] 1958
-```
-
-Average Estimate (Averaging the three ratings) per photo:
-
-```r
-avg_est <-
-  mturk %>% 
-  group_by(Input.file_id) %>%
-  summarize(total_n = mean(as.numeric(Answer.total_people), na.rm = T), total_men = mean(as.numeric(Answer.total_men), na.rm = T))
-```
-
-Total men, and total people
-
-```r
-totals <- colSums(avg_men[, 2:3])
-```
-
-Proportion of men
-
-```r
-totals[2]/totals[1]
-```
-
-```
-## total_men 
-## 0.8146494
-```
-
-Average proportion across locations
-
-```r
-avg_prop <- avg_men[, 3]/avg_men[, 2]
-
-mean(avg_prop[avg_prop < 30], na.rm=T)
-```
-
-```
-## [1] 0.8666389
-```
+Across the 195 nonempty location IDs, the correlation between people per
+photo and the share counted as men was −0.225. Repeated sightings are
+possible, and these photos cannot establish why the shares differ.
